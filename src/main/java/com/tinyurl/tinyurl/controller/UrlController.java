@@ -1,6 +1,8 @@
 package com.tinyurl.tinyurl.controller;
 
 import com.tinyurl.tinyurl.service.UrlService;
+import com.tinyurl.tinyurl.dto.UrlResponse;
+
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -21,13 +23,12 @@ public class UrlController {
 
     @PostMapping("/shorten") //Api endpoint
     //@RequestBody maps incoming JSON to java object automatically
-    public Map<String, String> shorten(@RequestBody Map<String, String> req)// parameter is input JSON eg: {"url":"https://google.com"}
+    public UrlResponse shorten(@RequestBody Map<String, String> req)// parameter is input JSON eg: {"url":"https://google.com"}
     {
-        String longUrl = req.get("url"); //extract input
-        String code = urlService.shortenUrl(longUrl);//call business logic
-
-        //Map.of create immutable map
-        return Map.of("short_url", "http://localhost:9090/" + code); //retrurn reponse
+        
+        String code = urlService.shortenUrl(req.get("url"));//call business logic
+        return new UrlResponse("http://localhost:9090/" + code);
+        
     }
     //Annotation defines API
     @GetMapping("/{code}") //Dynamic path {code} is dynamic variable eg. /id1, /id2 , /idABC

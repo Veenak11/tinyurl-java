@@ -2,6 +2,8 @@ package com.tinyurl.tinyurl.service;
 import org.springframework.stereotype.Service;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
+
+import com.tinyurl.tinyurl.exception.NotFoundException;
 import com.tinyurl.tinyurl.util.Base62;
 
 
@@ -22,11 +24,12 @@ public class UrlService { //logic class
 
     public String getOriginalUrl(String code)
     {
-        // why null as second param?
-        //if key exists->return value
-        //if not return default value (here:null)
-        //getorDefault avoid explicitkey existence checks and returns a fallback value when key is missing
-        return db.getOrDefault((code), null); //fetch original url 
+        String url = db.get(code);
+        if (url == null)
+        {
+            throw new NotFoundException("URL not found");
+        }
+        return url;
 
     }
     
